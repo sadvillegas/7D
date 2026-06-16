@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+/* Core palette tokens used across frontend routes. */
+:root {
+  --color-paper: #f6f1e8;
+  --color-ink: #141310;
+  --color-graphite: #2f2a24;
+  --color-ember: #d0643b;
+  --color-moss: #2a6f5a;
+  --color-cloud: #ece4d7;
+}
+
+/* Expose CSS variables to Tailwind utility generation. */
+@theme inline {
+  --color-background: var(--color-paper);
+  --color-foreground: var(--color-ink);
+}
+
+/* Global surface + typography defaults. */
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: rgba(208, 100, 59, 0.2);
+}
+
+/* Shared utility class for display headlines. */
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Entry animation helpers for hero elements. */
+.fade-up {
+  animation: fadeUp 0.9s ease forwards;
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+.fade-up.delay-1 {
+  animation-delay: 0.1s;
+}
+
+.fade-up.delay-2 {
+  animation-delay: 0.2s;
+}
+
+.fade-up.delay-3 {
+  animation-delay: 0.3s;
+}
+
+/* Slow decorative float animation used on hero card. */
+.floaty {
+  animation: floaty 8s ease-in-out infinite;
+}
+
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+/* Respect reduced-motion preferences for accessibility. */
+@media (prefers-reduced-motion: reduce) {
+  .fade-up,
+  .floaty {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
